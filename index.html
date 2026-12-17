@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07121c">
+<title>Dibawa Pergi · Tiga Ketuk</title>
+<meta name="author" content="Abiyan Akmal">
+<meta name="description" content="Game horor karya Abiyan Akmal. Bantu seorang anak lolos dari Wewe Gombel dan menemukan jalan pulang sebelum pagi.">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-B52p_M6f.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B3ObiWF0.css">
+</head>
+<body>
+<canvas id="game" aria-label="Dibawa Pergi"></canvas>
+<div class="shade"></div><div id="danger"></div><div id="fade"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="leaf" viewBox="0 0 40 56"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M20 1Q18 10 5 26Q-1 39 20 50Q41 39 35 26Q22 10 20 1ZM20 11L20 56M20 45L8 32L17 20M20 45L32 32L23 20M20 22L13 32L20 38L27 32Z"/><circle cx="20" cy="31" r="3"/></g></symbol></defs></svg>
+<section id="loading"><svg><use href="#leaf"/></svg><p id="status">Menyiapkan malam</p><div id="bar"><i></i></div></section>
+<section class="panel" id="title" hidden>
+ <h1>Dibawa<br><em>Pergi</em></h1>
+ <div class="label"><svg aria-hidden="true"><use href="#leaf"/></svg>Bab I <span></span> Tiga Ketuk</div>
+ <nav><button id="continue" hidden>Lanjutkan</button><button id="start">Mulai</button><button class="help">Cara main</button></nav>
+ <p class="credit" lang="en"><em>Game by</em> Abiyan Akmal<br><em>Story by</em> Abiyan Akmal</p>
+</section>
+<section class="panel" id="pause" hidden>
+ <h2>Jeda</h2><div class="label" id="where"></div>
+ <nav><button id="resume">Lanjutkan</button><button id="retry">Ulang dari titik simpan</button><button class="help">Cara main</button><button id="home">Menu utama</button></nav>
+</section>
+<section id="guide" aria-labelledby="help-title" hidden>
+ <div class="book">
+ <header><h2 id="help-title">Cara main</h2><svg aria-hidden="true"><use href="#leaf"/></svg></header>
+ <div class="moves">
+ <dl>
+ <dt>A D</dt><dd>Jalan ke kiri atau kanan</dd>
+ <dt>W S</dt><dd>Menjauh atau mendekat ke kamera</dd>
+ <dt>Shift</dt><dd>Lari</dd>
+ <dt>Spasi</dt><dd>Lompat</dd>
+ <dt>Esc</dt><dd>Jeda atau lanjutkan</dd>
+ </dl>
+ <dl>
+ <dt>E</dt><dd>Ambil batu atau berinteraksi</dd>
+ <dt>Q</dt><dd>Nyalakan atau padamkan korek</dd>
+ <dt>C</dt><dd>Tahan untuk merunduk atau masuk kolong meja</dd>
+ <dt>F</dt><dd>Bidik batu, tekan lagi untuk melempar</dd>
+ <dt>M</dt><dd>Matikan atau nyalakan suara</dd>
+ </dl></div>
+ <div class="fingers">
+ <dl><dt>Panah</dt><dd>Bergerak</dd><dt>Lari</dt><dd>Ketuk lagi untuk berjalan</dd>
+ <dt>Lompat</dt><dd>Lewati rintangan</dd></dl>
+ <dl><dt>Aksi</dt><dd>Berinteraksi</dd><dt>Tunduk</dt><dd>Tahan untuk mengendap atau bersembunyi di kolong meja</dd>
+ <dt>Batu</dt><dd>Bidik, sentuh sasaran, lalu lempar</dd><dt>Korek</dt><dd>Nyalakan atau padamkan</dd></dl></div>
+ <p>Tahan <strong><span class="moves">E</span><span class="fingers">Aksi</span></strong> sambil jalan untuk menggeser peti.</p>
+ <p class="moves">Pungut batu yang berkilau. Tekan F, arahkan mouse, lalu klik kiri. Esc untuk batal.</p>
+ </div><button id="back"><svg aria-hidden="true"><use href="#arrow"/></svg>Kembali</button>
+</section>
+<div id="hud" hidden><div id="chapter"></div><div id="hint" aria-live="polite"></div><div id="alert"></div>
+<button id="hold" aria-label="Jeda"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M8 5V19M16 5V19"/></svg></button>
+<div id="touch">
+ <div class="movement"><button data-key="left" aria-label="Kiri"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-key="right" aria-label="Kanan"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-key="up" aria-label="Menjauh"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-key="down" aria-label="Mendekat"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+ <div class="actions"><button data-key="light">Korek</button><button data-key="throw">Batu</button><button data-key="low">Tunduk</button><button data-key="use">Aksi</button><button data-key="run" aria-pressed="false">Lari</button><button data-key="jump">Lompat</button></div></div>
+</div>
+<section class="panel" id="end" hidden><h2>Pulang</h2><p>Dari lembah, suara Ibu memanggil.<br>Kali ini, hanya sekali.</p><p lang="en">Game by Abiyan Akmal</p><button id="again">Menu utama</button></section>
+<button id="screen" hidden aria-label="Layar penuh" aria-pressed="false" title="Layar penuh">
+<svg viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true">
+<path class="expand" d="M5 13V6h7m8 0h7v7m0 6v7h-7m-8 0H5v-7"/>
+<path class="shrink" d="M12 5v7H5m22 0h-7V5m0 22v-7h7M5 20h7v7"/>
+</svg></button>
+<button id="sound" hidden aria-label="Suara" aria-pressed="true"><svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M3 12H8L14 7V23L8 18H3Z"/><path id="waves" d="M18 10Q23 15 18 20M22 7Q30 15 22 23"/></svg></button></body></html>

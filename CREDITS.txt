@@ -1,0 +1,75 @@
+DIBAWA PERGI / BAB I / TIGA KETUK
+
+Game by Abiyan Akmal  
+Story by Abiyan Akmal
+
+Karakter, animasi, logika, panggung, efek dan suara dibuat di dalam game.
+Panorama hutan dan lembah dibuat dengan GPT Image berdasarkan referensi visual.
+Properti dan tekstur dari Poly Haven, CC0. Beberapa geometri disederhanakan.
+https://polyhaven.com/a/ceramic_pot
+https://polyhaven.com/a/dead_tree_trunk_02
+https://polyhaven.com/a/fern_02
+https://polyhaven.com/a/rock_moss_set_01
+https://polyhaven.com/a/root_cluster_01
+https://polyhaven.com/a/shrub_02
+https://polyhaven.com/a/stone_01
+https://polyhaven.com/a/vintage_oil_lamp
+https://polyhaven.com/a/wicker_basket_01
+https://polyhaven.com/a/wooden_bookshelf_worn
+https://polyhaven.com/a/wooden_bucket_01
+https://polyhaven.com/a/wooden_crate_01
+https://polyhaven.com/a/wooden_stool_01
+https://polyhaven.com/a/wooden_table_02
+https://polyhaven.com/a/bamboo_wall
+https://polyhaven.com/a/bark_brown_02
+https://polyhaven.com/a/dark_wooden_planks
+https://polyhaven.com/a/forest_ground_04
+https://polyhaven.com/a/weathered_planks
+
+Three.js
+The MIT License
+
+Copyright © 2010-2024 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Meshoptimizer decoder
+MIT License
+
+Copyright (c) 2016-2022 Arseny Kapoulkine
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+IM Fell English (regular dan italic), Igino Marini. SIL Open Font License 1.1. Lihat FONT-LICENSE.txt.
