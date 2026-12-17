@@ -7,15 +7,23 @@
 <meta name="author" content="Abiyan Akmal">
 <meta name="description" content="Game horor karya Abiyan Akmal. Bantu seorang anak lolos dari Wewe Gombel dan menemukan jalan pulang sebelum pagi.">
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-B52p_M6f.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B3ObiWF0.css">
+  <script type="module" crossorigin src="./assets/index-CoaUIUdH.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DlSTOqVd.css">
 </head>
 <body>
 <canvas id="game" aria-label="Dibawa Pergi"></canvas>
 <div class="shade"></div><div id="danger"></div><div id="fade"></div>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M20 12H4M11 5L4 12L11 19" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="leaf" viewBox="0 0 40 56"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M20 1Q18 10 5 26Q-1 39 20 50Q41 39 35 26Q22 10 20 1ZM20 11L20 56M20 45L8 32L17 20M20 45L32 32L23 20M20 22L13 32L20 38L27 32Z"/><circle cx="20" cy="31" r="3"/></g></symbol></defs></svg>
+<symbol id="leaf" viewBox="0 0 40 56"><g fill="none" stroke="currentColor" stroke-width="1.25"><path d="M20 1Q18 10 5 26Q-1 39 20 50Q41 39 35 26Q22 10 20 1ZM20 11L20 56M20 45L8 32L17 20M20 45L32 32L23 20M20 22L13 32L20 38L27 32Z"/><circle cx="20" cy="31" r="3"/></g></symbol><symbol id="i-hand" viewBox="0 0 36 36" fill="currentColor"><path d="M4 19l5-2 4-10q1-2 3-1t0 5l-1 3 8-10q2-2 3 1l-7 11 11-8q3-1 3 2L22 20l11-4q3 0 2 3L23 25l6 1q3 2 0 4l-10-1-6 5z"/></symbol>
+<symbol id="i-jump" viewBox="0 0 36 36" fill="currentColor"><path d="M3 19 18 3l15 16h-9v13H12V19Z"/></symbol>
+<symbol id="i-low" viewBox="0 0 36 36" fill="currentColor"><circle cx="25" cy="7" r="5"/><path d="M4 18 15 8q4-2 7 1l5 8 6 1-1 4-9-1-5-6-6 5 10 3q4 2 2 6l-1 4H12l1-3 6-1-1-2-12-3q-5-1-2-6Z"/></symbol>
+<symbol id="i-light" viewBox="0 0 36 36" fill="currentColor"><path d="M17 2c2 6 9 8 5 15-1 2-3 3-5 3 3-4-1-5-1-8-1 3-4 4-2 8C6 17 12 10 17 2ZM7 22h19v11H7zM24 18l5-10 5 3-5 10z"/></symbol>
+<symbol id="i-aim" viewBox="0 0 36 36" fill="currentColor"><circle cx="18" cy="18" r="11" fill="none" stroke="currentColor" stroke-width="2.7"/><path stroke="currentColor" stroke-width="3" d="M18 1v10m0 14v10M1 18h10m14 0h10"/><circle cx="18" cy="18" r="2.5"/></symbol>
+<symbol id="i-throw" viewBox="0 0 36 36" fill="currentColor"><circle cx="8" cy="26" r="6"/><path fill="none" stroke="currentColor" stroke-width="3.3" d="M6 17Q13 0 31 11m-3-8 4 9-10 3"/></symbol>
+<symbol id="i-cancel" viewBox="0 0 36 36" fill="currentColor"><path stroke="currentColor" stroke-width="5" d="m7 7 22 22M7 29 29 7"/></symbol>
+<symbol id="i-pad" viewBox="0 0 36 36" fill="currentColor"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18" r="10" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+</defs></svg>
 <section id="loading"><svg><use href="#leaf"/></svg><p id="status">Menyiapkan malam</p><div id="bar"><i></i></div></section>
 <section class="panel" id="title" hidden>
  <h1>Dibawa<br><em>Pergi</em></h1>
@@ -45,20 +53,27 @@
  <dt>F</dt><dd>Bidik batu, tekan lagi untuk melempar</dd>
  <dt>M</dt><dd>Matikan atau nyalakan suara</dd>
  </dl></div>
- <div class="fingers">
- <dl><dt>Panah</dt><dd>Bergerak</dd><dt>Lari</dt><dd>Ketuk lagi untuk berjalan</dd>
- <dt>Lompat</dt><dd>Lewati rintangan</dd></dl>
- <dl><dt>Aksi</dt><dd>Berinteraksi</dd><dt>Tunduk</dt><dd>Tahan untuk mengendap atau bersembunyi di kolong meja</dd>
- <dt>Batu</dt><dd>Bidik, sentuh sasaran, lalu lempar</dd><dt>Korek</dt><dd>Nyalakan atau padamkan</dd></dl></div>
- <p>Tahan <strong><span class="moves">E</span><span class="fingers">Aksi</span></strong> sambil jalan untuk menggeser peti.</p>
+ <div class="fingers"><dl><dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-pad"/></svg></dt><dd>Geser analog kiri untuk jalan. Tarik sampai tepi untuk lari.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-jump"/></svg></dt><dd>Lompat. Saat membidik, ketuk × untuk batal.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-low"/></svg></dt><dd>Tahan untuk mengendap atau masuk kolong meja.</dd>
+</dl><dl><dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-light"/></svg></dt><dd>Nyalakan atau padamkan korek.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-hand"/></svg></dt><dd>Ambil batu, tarik tuas, atau pukul kentongan. Tahan sambil jalan untuk geser peti.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-aim"/></svg></dt><dd>Ketuk untuk membidik. Geser analog atau sentuh sasaran.</dd>
+<dt><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-throw"/></svg></dt><dd>Ketuk untuk melempar batu.</dd>
+</dl></div>
+ <p class="moves">Tahan <strong>E</strong> sambil jalan untuk menggeser peti.</p>
  <p class="moves">Pungut batu yang berkilau. Tekan F, arahkan mouse, lalu klik kiri. Esc untuk batal.</p>
  </div><button id="back"><svg aria-hidden="true"><use href="#arrow"/></svg>Kembali</button>
 </section>
 <div id="hud" hidden><div id="chapter"></div><div id="hint" aria-live="polite"></div><div id="alert"></div>
 <button id="hold" aria-label="Jeda"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path d="M8 5V19M16 5V19"/></svg></button>
 <div id="touch">
- <div class="movement"><button data-key="left" aria-label="Kiri"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-key="right" aria-label="Kanan"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-key="up" aria-label="Menjauh"><svg aria-hidden="true"><use href="#arrow"/></svg></button><button data-key="down" aria-label="Mendekat"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
- <div class="actions"><button data-key="light">Korek</button><button data-key="throw">Batu</button><button data-key="low">Tunduk</button><button data-key="use">Aksi</button><button data-key="run" aria-pressed="false">Lari</button><button data-key="jump">Lompat</button></div></div>
+ <div id="stick" role="group" aria-label="Analog gerak dan bidik"><div class="ring"><div class="thumb"></div></div></div>
+ <div class="actions"><button data-key="low" aria-label="Tunduk"><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-low"/></svg></button>
+<button data-key="light" aria-label="Korek"><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-light"/></svg></button>
+<button data-key="use" aria-label="Aksi"><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-hand"/></svg></button>
+<button data-key="jump" aria-label="Lompat"><svg aria-hidden="true" viewBox="0 0 36 36"><use href="#i-jump"/></svg></button>
+</div></div>
 </div>
 <section class="panel" id="end" hidden><h2>Pulang</h2><p>Dari lembah, suara Ibu memanggil.<br>Kali ini, hanya sekali.</p><p lang="en">Game by Abiyan Akmal</p><button id="again">Menu utama</button></section>
 <button id="screen" hidden aria-label="Layar penuh" aria-pressed="false" title="Layar penuh">
