@@ -3,7 +3,11 @@ DIBAWA PERGI / BAB I / TIGA KETUK
 Game by Abiyan Akmal  
 Story by Abiyan Akmal
 
-Karakter, animasi, logika, panggung, efek dan suara dibuat di dalam game.
+Animasi, logika, panggung, efek dan suara dibuat di dalam game.
+Model 3D anak dan Wewe Gombel dibuat dengan Meshy AI (Meshy 6 Lite, Image to 3D)
+dari lembar desain karakter, lalu disederhanakan dan di-rig di Blender.
+Lisensi model Meshy: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+https://www.meshy.ai
 Panorama hutan dan lembah dibuat dengan GPT Image berdasarkan referensi visual.
 Properti dan tekstur dari Poly Haven, CC0. Beberapa geometri disederhanakan.
 https://polyhaven.com/a/ceramic_pot
